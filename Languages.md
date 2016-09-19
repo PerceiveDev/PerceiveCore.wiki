@@ -7,17 +7,17 @@ This library contains a small language system. At the time of writing it consist
 ## MessageProvider
 This interface is used to abstract most of the workings of the language, so you can easily change the implementation. Sadly only true to an extend, as the `copyDefaultLanguages` method is defined in I18N, as this is an interface. But I digress.
 
-**Methods**
+**Methods**  
 The methods are all commented with Javadoc. Not much to add.
 
 ## I18N
 This class is a bit more fun. It uses [Java's I18N](https://docs.oracle.com/javase/tutorial/i18n/) inside.
 
 **Methods**
-The only methods visible to you outside the package should be the ones defined by the superinterface. Everything else should be considered a poor choice, maybe a bug and should be done better before anything burns down.
+The only methods visible to you outside the package should be the ones defined by the superinterface. Everything else should be considered a poor choice, maybe a bug and should be done better before anything burns down.  
 
-**Construction**
-This is a bit trickier. It requires a few things:
+**Construction**  
+This is a bit trickier. It requires a few things:  
 1. `Locale currentLanguage`
 2. `String basePackage`
 3. `Path savePath`
@@ -25,7 +25,7 @@ This is a bit trickier. It requires a few things:
 5. `Category defaultCategory`
 6. `Category... more`
 
-I will tackle them one by one.
+I will tackle them one by one.  
 1. This is the language it should use
 2. This is the path to the package where all language files are in
 3. This is the path to the directory where the files should be saved, for the user to be editable.
@@ -34,7 +34,7 @@ I will tackle them one by one.
 6. These are more categories.
 
 <br>
-Now you may have a few questions:
+Now you may have a few questions:  
 "the package where all language files are in"? What are language files? Why a package??
 
 Well, let me explain this.
