@@ -27,7 +27,8 @@ This is a bit trickier. It requires a few things:
 5. `Category defaultCategory`
 6. `Category... more`
 
-I will tackle them one by one.  
+I will tackle them one by one.
+
 1. This is the language it should use
 2. This is the path to the package where all language files are in
 3. This is the path to the directory where the files should be saved, for the user to be editable.
