@@ -1,6 +1,7 @@
 # Languages
 
-This library contains a small language system. At the time of writing it consists of two classes:  
+This library contains a small language system. At the time of writing it consists of two classes:
+
 1. MessageProvider  
 2. I18N
 
