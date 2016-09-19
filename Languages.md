@@ -13,7 +13,7 @@ The methods are all commented with Javadoc. Not much to add.
 ## I18N
 This class is a bit more fun. It uses [Java's I18N](https://docs.oracle.com/javase/tutorial/i18n/) inside.
 
-**Methods**
+**Methods**  
 The only methods visible to you outside the package should be the ones defined by the superinterface. Everything else should be considered a poor choice, maybe a bug and should be done better before anything burns down.  
 
 **Construction**  
