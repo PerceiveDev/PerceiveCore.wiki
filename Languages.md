@@ -8,16 +8,16 @@ This library contains a small language system. At the time of writing it consist
 ## MessageProvider
 This interface is used to abstract most of the workings of the language, so you can easily change the implementation. Sadly only true to an extend, as the `copyDefaultLanguages` method is defined in I18N, as this is an interface. But I digress.
 
-**Methods**  
+### Methods  
 The methods are all commented with Javadoc. Not much to add.
 
 ## I18N
 This class is a bit more fun. It uses [Java's I18N](https://docs.oracle.com/javase/tutorial/i18n/) inside.
 
-**Methods**  
+### Methods  
 The only methods visible to you outside the package should be the ones defined by the superinterface. Everything else should be considered a poor choice, maybe a bug and should be done better before anything burns down.  
 
-**Construction**  
+### Construction   
 This is a bit trickier. It requires a few things:
 
 1. `Locale currentLanguage`
@@ -42,7 +42,7 @@ Now you may have a few questions:
 
 Well, let me explain this.
 
-**Prerequisites:**
+### Prerequisites:  
 * A _package_ with your language files. Just a plain old java package
 * _Language files_. This are files ending on ".proprties". They normally consist of three parts:
   1. The "Category" (It is the name. I renamed it. Sue me.)
@@ -72,7 +72,7 @@ The `Messages.properties` is special. It is a fallback. Every language will even
 A lookup looks first in the appropiate language file and then moves closer to `<Category>.properties` as it doesn't find a key. So defining it in a more general save file will make it availlabe to all children, without redefining it. This can reduce the file size of the more special languages.
 
 <br>
-**Usage:**
+### Usage:  
 
 Once you set it up, you can just use one of the method prefixed with "tr" to translate a key. To translate a key called "Test_key" and to color the message that is there, use `I18N#tr("Test_key", <Category or blank for default>);`.
 
