@@ -18,7 +18,8 @@ This class is a bit more fun. It uses [Java's I18N](https://docs.oracle.com/java
 The only methods visible to you outside the package should be the ones defined by the superinterface. Everything else should be considered a poor choice, maybe a bug and should be done better before anything burns down.  
 
 **Construction**  
-This is a bit trickier. It requires a few things:  
+This is a bit trickier. It requires a few things:
+
 1. `Locale currentLanguage`
 2. `String basePackage`
 3. `Path savePath`
