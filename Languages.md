@@ -79,7 +79,7 @@ Once you set it up, you can just use one of the method prefixed with "tr" to tra
 <br>
 **Cooler aspects of the Usage**
 
-1. Variables  
+1. **Variables**  
 It can replace variables. *Yay*. They have a special format: `{<index>}`. An example is `{0}`.
 So consider the following language file:  
 `not_enough_money= You are too broke. Sorry. You only have {0} and need {1}.`  
@@ -97,7 +97,8 @@ A lot better, right?
 <br>
 "number" tells it it is a number and let's you specify a normal `DecimalFormat` pattern. See [here](https://docs.oracle.com/javase/7/docs/api/java/text/MessageFormat.html) for all possibilities.
 
-2. As of @Rayzr's request you can cross-reference.  
+2. **Reference**  
+As of @Rayzr's request you can cross-reference.  
 So if you have the two keys  
 `Key_one= This is key one`  
 `Key_two= This is key two`  
