@@ -111,6 +111,7 @@ Note that right above the `PlayerData` variable `data` we added an `OnFail` anno
 You might be wondering how you can add support for `ConfigManager` to be able to handle pre-exisiting classes. Enter: `ISerializationHandler`
 
 While a bit daunting, this class is rather easy to use. Let's take an example here, this is the `VectorSerializer` class which comes with `PerceiveCore` by default:
+
     public class VectorSerializer implements ISerializationHandler<Vector> {
 
     	@Override
@@ -136,6 +137,7 @@ While a bit daunting, this class is rather easy to use. Let's take an example he
     	}
 
     }
+
 What's this doing?
 * We implement `ISerializationHandler` and give it a type parameter of `Vector`
 * We override the interface's methods
@@ -156,17 +158,20 @@ Obviously replacing `Vector.class` with the proper class you want to add support
 Before a data class can be saved or loaded you're going to need a `ConfigManager` instance. To create this it's as simple as `ConfigManager cm = new ConfigManager(pluginInstance);`, of course assuming that `pluginInstance` is an instance of JavaPlugin.
 
 Now, you have a few options for saving and loading data. Let's start with saving data:
+
     // Assumptions: cm is a ConfigManager instance, config is a YamlConfiguration instance, and section is a configuration section in config
     MyDataClass data = new MyDataClass();
     cm.save(data, "someConfig.yml"); // Saves the data to a file
     cm.save(data, config); // Saves the data to a config object
     cm.save(data, config, "someConfig.yml"); // Saves the data to a config and then saves the config to a file
     cm.save(data, section); // Saves the data to a ConfigurationSection
+
 These are the 4 available methods for saving your data classes. As for loading, it's very much the same:
-data:
+
     // Assumptions: cm is a ConfigManager instance, config is a YamlConfiguration instance, and section is a configuration section in config
     MyDataClass data;
     data = cm.load(MyDataClass.class, "someConfig.yml"); // Loads the data from a file
     data = cm.load(MyDataClass.class, config); // Loads the data from a config object
     data = cm.load(MyDataClass.class, section); // Loads the data from a ConfigurationSection
+
 There isn't much to say about either the loading or the saving, they're both pretty self explanatory. For the loading you just provide it a class so it knows what it's "template" is. Also there is a type parameter for `cm.load` but it isn't necessary as I'm pretty sure every IDE can figure out the type parameter from context. 
