@@ -175,3 +175,5 @@ These are the 4 available methods for saving your data classes. As for loading, 
     data = cm.load(MyDataClass.class, section); // Loads the data from a ConfigurationSection
 
 There isn't much to say about either the loading or the saving, they're both pretty self explanatory. For the loading you just provide it a class so it knows what it's "template" is. Also there is a type parameter for `cm.load` but it isn't necessary as I'm pretty sure every IDE can figure out the type parameter from context. 
+
+*Note by Rayzr: I write this late at night when I was exhausted and my hand is broken and I'm trying to do this typing on an iPod so admittedly this last section isn't the greatest. I'll fix it later.*
