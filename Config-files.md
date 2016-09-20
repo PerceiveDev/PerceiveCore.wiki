@@ -151,3 +151,22 @@ Obviously replacing `Vector.class` with the proper class you want to add support
 *A couple notes:*
 * *`ConfigManager` gives instances of `ISerializable` priority over classes that have serialization handlers, so creating a serialization handler for your `ISerializable` class is pointless and a waste of time.*
 * *`ClassCastException`s have special errors in the console mentioning that an invalid type was encountered, saying what it was and what it should be. Might be helpful.*
+
+### Saving & Loading
+Before a data class can be saved or loaded you're going to need a `ConfigManager` instance. To create this it's as simple as `ConfigManager cm = new ConfigManager(pluginInstance);`, of course assuming that `pluginInstance` is an instance of JavaPlugin.
+
+Now, you have a few options for saving and loading data. Let's start with saving data:
+    // Assumptions: cm is a ConfigManager instance, config is a YamlConfiguration instance, and section is a configuration section in config
+    MyDataClass data = new MyDataClass();
+    cm.save(data, "someConfig.yml"); // Saves the data to a file
+    cm.save(data, config); // Saves the data to a config object
+    cm.save(data, config, "someConfig.yml"); // Saves the data to a config and then saves the config to a file
+    cm.save(data, section); // Saves the data to a ConfigurationSection
+These are the 4 available methods for saving your data classes. As for loading, it's very much the same:
+data:
+    // Assumptions: cm is a ConfigManager instance, config is a YamlConfiguration instance, and section is a configuration section in config
+    MyDataClass data;
+    data = cm.load(MyDataClass.class, "someConfig.yml"); // Loads the data from a file
+    data = cm.load(MyDataClass.class, config); // Loads the data from a config object
+    data = cm.load(MyDataClass.class, section); // Loads the data from a ConfigurationSection
+There isn't much to say about either the loading or the saving, they're both pretty self explanatory. For the loading you just provide it a class so it knows what it's "template" is. Also there is a type parameter for `cm.load` but it isn't necessary as I'm pretty sure every IDE can figure out the type parameter from context. 
