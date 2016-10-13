@@ -111,7 +111,7 @@ The result?
 Replacing a variable **doesn't** work in referenced keys.
 
 3. **Multi line**  
-If you want a multi-line value, you can use the "\n" escape sequence. If you want that the value spans multiple lines in your editor, add a backslash at the end of the line:
+If you want a multi-line value, you can use the "\n" escape sequence. If you want that the value spans multiple lines in your editor, add a backslash at the end of the line:  
 ```
 this.is.a.key= This is a multiline \n \
 key \n \
