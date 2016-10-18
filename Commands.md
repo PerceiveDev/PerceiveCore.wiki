@@ -226,4 +226,76 @@ command.help.keyword= help
 command.help.keyword.pattern= help
 command.help.description= &7Helps you
 command.help.usage= &c/me help
-```
+```  
+
+
+## Argument Mapping  
+This is another cool feature. It basically allows the arguments to the execute method to be dynamic and exactly what you need. Consider a small teleport plugin. The obvious choice would be something like this:  
+```java
+@Override
+protected CommandResult executePlayer(Player player, String... args) {
+    if (args.length < 1) {
+        return CommandResult.SEND_USAGE;
+    }
+    Player target = Bukkit.getPlayer(args[0]);
+
+    if (target == null) {
+        player.sendMessage(getMessageProvider().tr("command.teleport.target.offline", (Object) args[0]));
+        return CommandResult.SUCCESSFULLY_INVOKED;
+    }
+
+    player.teleport(target);
+
+    player.sendMessage(getMessageProvider().tr("command.teleport.teleported", (Object) target.getName()));
+
+    return CommandResult.SUCCESSFULLY_INVOKED;
+}
+```  
+But we can do better! Look at this:  
+```java
+@ConvertedParams(targetClasses = {Player.class})
+public CommandResult onTeleportRequest(Player player, Player target, String[] args, String[] wholeChat) {
+    if(target == null) {
+        player.sendMessage(getMessageProvider().tr("command.teleport.target.offline", (Object) wholeChat[0]));
+        return CommandResult.SUCCESSFULLY_INVOKED;
+    }
+
+    player.teleport(target);
+    player.sendMessage(getMessageProvider().tr("command.teleport.teleported", (Object) target.getName()));
+
+    return CommandResult.SUCCESSFULLY_INVOKED;
+}
+```  
+See what has changed?  
+
+1.  We could name the method how we want, as long as it is public, the first parameter is a CommandSender and the last a String array. AND the `@ConvertedParams` annotation has to be present. It tells the system what to do.
+In this case, it will convert the player name the user entered to a Player object, passing null if not found.  
+2.  We no longer need to check the size of `args`, as the command system will do it for us.
+
+The last parameter, `wholeChat` contains the whole chat the user entered (it is optional) and `args` only the arguments AFTER all parameters were converted.
+If the user entered "/tp <name> hello", `args` would contain only "hello", `wholeChat` "<name> hallo".
+
+This technique uses an `ArgumentMapper`. There is one registered for `Player` by default, which is why this works. If you want others, you can implement your own too! Here is the sample implementation for Player:  
+```java
+// ==== PLAYER ====
+ArgumentMappers.addMapper(new ArgumentMapper<Player>() {
+
+    @Override
+    public Class<Player> getTargetClass() {
+        return Player.class;
+    }
+
+    @Override
+    public Optional<? extends Player> map(Queue<String> strings) {
+        if (strings.isEmpty()) {
+            return Optional.empty();
+        }
+        String name = strings.poll();
+
+        return Bukkit.getOnlinePlayers().stream()
+                     .filter(player -> player.getName().equals(name) || player.getDisplayName().equals(name))
+                     .findFirst();
+     }
+});
+```  
+As you can see you only need two methods. The first returns the class that is being converted, the second converts. You can just poll strings from the queue as needed, what you remove here will NOT be added to `args` later and only appear in `wholeChat`. You can write your own, more complex wrappers to remove the need to check in every command, if it is really a valid parameter. A `!=` check will suffice instead.
